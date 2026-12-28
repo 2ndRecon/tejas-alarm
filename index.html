@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tejas Scrap Alarm</title>
+<meta name="claude:search" content="A Texas-themed nightstand alarm clock and world clock. It shows the current local time in green LED digits on a deep red screen, the next alarm in US Central Time and a countdown to it. Alarms start at 1:40 PM Central and repeat every 4 hours and 20 minutes, with a flashing screen and buzzer 5 minutes ahead. Each listed alarm links to Google Calendar. Longhorn horns sit on the clock in front of a prairie sunset, smoke drifts up from behind it, and an armadillo walks toward the next alarm.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Zilla+Slab:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--wood:#3b1d18;--wood2:#552a20;--bone:#fbeed8;--red:#c8202f;--blue:#14336f;--led:#5cff6b;--sun:#ffb35c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wood);color:var(--bone);font:17px/1.5 "Zilla Slab",Rockwell,Georgia,serif;overflow-x:clip}
+h1,h2{font-family:Rye,Rockwell,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button{font:600 16px "Zilla Slab",Rockwell,serif;min-height:46px;padding:8px 18px;border-radius:8px;border:2px solid var(--bone);background:transparent;color:var(--bone);cursor:pointer}
+button:hover{background:#ffffff22}
+button[aria-pressed=true]{background:var(--bone);color:var(--wood)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.in{width:min(1000px,100% - 32px);margin-inline:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#35235f,#8f3568 42%,#e8683f 74%,#ffb35c);padding-top:clamp(20px,4vw,40px)}
+.land{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sky h1{text-align:center;font-size:clamp(32px,6vw,50px)}
+.horns{display:block;width:100%;margin:clamp(0px,1vw,10px) 0 -3.5%}
+.fan{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.smoke{position:relative;height:0;z-index:-1}
+.smoke i{position:absolute;bottom:-70px;left:var(--l);width:clamp(70px,13vw,130px);aspect-ratio:1;margin-left:calc(clamp(70px,13vw,130px)/-2);border-radius:50%;background:radial-gradient(closest-side,#f6ecf2cc,#e6d5e080 45%,#e6d5e000);opacity:.4;transform:translate(var(--x),var(--y));animation:puff 7s linear infinite;animation-delay:var(--d)}
+@keyframes puff{0%{opacity:0;transform:translate(0,30px) scale(.4)}20%{opacity:.85}60%{opacity:.45}100%{opacity:0;transform:translate(var(--x),clamp(-330px,-38vw,-190px)) scale(2)}}
+.clock{position:relative;width:86%;margin-inline:auto;display:grid;grid-template-columns:22% 1fr;border-radius:26px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 5px #0003,inset 0 8px 0 #fff5}
+.star{background:var(--blue);display:grid;place-items:center;box-shadow:inset 5px 0 0 #0003,inset 0 8px 0 #fff3}
+.star svg{width:78%}
+.face{background:linear-gradient(#f7f1e6 50%,var(--red) 50%);padding:clamp(12px,2.6vw,26px)}
+.lcd{background:#4a0b10;border-radius:12px;padding:clamp(12px,2.4vw,24px);box-shadow:inset 0 5px 0 #0009;color:#ffe0da}
+.lcd p{margin:0;font-weight:600}
+.row{display:flex;align-items:flex-end;gap:clamp(6px,1.4vw,14px)}
+.row>:first-child{flex:1}
+.side{width:16%;display:grid;gap:8px;font-weight:700;font-size:clamp(15px,3vw,26px);color:var(--led);line-height:1}
+.led{display:block;width:100%;overflow:visible}
+.led line{stroke:#5e171c;stroke-width:9;stroke-linecap:round}
+.led .on{stroke:var(--led)}.led circle{fill:var(--led)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,32px);border-top:2px solid #7d2a2f;margin-top:14px;padding-top:12px}
+.two .led{margin-top:8px}
+.feet{display:flex;justify-content:space-between;width:66%;margin:auto}
+.feet i{width:13%;height:14px;background:#241019;border-radius:0 0 8px 8px}
+.top{height:26px;background:#7a4030;border-bottom:8px solid #281210}
+@media(max-width:620px){
+ .horns{margin-bottom:-4%}
+ .clock{width:100%;grid-template-columns:1fr}.star{padding:8px}.star svg{width:46px}
+ .side{width:15%}
+}
+</style>
+<header class="sky">
+<svg class="land" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <g fill="#ffe9c9"><circle cx="120" cy="70" r="2.5"/><circle cx="260" cy="130" r="2"/><circle cx="430" cy="50" r="2"/><circle cx="790" cy="60" r="2.5"/><circle cx="960" cy="110" r="2"/><circle cx="1110" cy="50" r="3"/></g>
+ <circle cx="930" cy="520" r="120" fill="#ffdd8f"/>
+ <path d="M0 540h90l24-58h190l30 58h180l20-30h130l24 30h200l26-74h170l30 74h86v160H0z" fill="#a03c56"/>
+ <path d="M0 590q300-60 620-10t580-20v140H0z" fill="#6d2747"/>
+ <g stroke="#351430" stroke-width="6" fill="none"><path d="M92 650l24-280 24 280M100 560h32M97 600l40-50M106 480h20M104 520l24-40"/></g>
+ <g class="fan" stroke="#351430" stroke-width="13"><path d="M116 312v116M58 370h116M75 329l82 82M157 329l-82 82"/><circle cx="116" cy="370" r="58" fill="none" stroke-width="3"/></g>
+ <path d="M122 364l70-12v36l-70-12z" fill="#351430"/>
+ <path d="M1090 660V440q0-22 22-22t22 22v90h18v-46q0-15 15-15t15 15v60q0 26-26 26h-22v90zM1092 590h-20q-26 0-26-26v-40q0-14 14-14t14 14v32h20z" fill="#351430"/>
+ <path d="M0 640q260-40 560-6t640-14v80H0z" fill="#351430"/>
+</svg>
+<div class="in">
+ <h1>Tejas Scrap Alarm</h1>
+ <svg class="horns" viewBox="0 0 900 176" aria-hidden="true">
+  <defs><linearGradient id="hn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2a22"/><stop offset=".16" stop-color="#d9b98c"/><stop offset=".55" stop-color="#fbeed8"/><stop offset="1" stop-color="#c79a6a"/></linearGradient>
+  <g id="h"><path d="M410 172C270 178 92 182 46 92 32 62 34 30 50 6c6 54 44 98 120 112 80 14 160-6 240-6z" fill="url(#hn)"/><path d="M410 172C270 178 92 182 46 92c50 62 200 66 364 56z" fill="#7a4030" opacity=".4"/></g></defs>
+  <use href="#h"/><use href="#h" transform="matrix(-1 0 0 1 900 0)"/>
+  <path d="M372 176v-50q0-26 26-26h104q26 0 26 26v50z" fill="#7a3a26"/><path d="M384 176v-46q0-18 18-18h96q18 0 18 18v46" fill="none" stroke="#e8b27a" stroke-width="3" stroke-dasharray="9 7"/>
+  <path transform="translate(202 63) scale(.55)" d="M450 118l6.500 19h20l-16 12 6 19-16.500-12-16.500 12 6-19-16-12h20z" fill="#fbeed8"/>
+ </svg>
+ <div class="smoke" id="smoke" aria-hidden="true"></div>
+ <main class="clock">
+  <div class="star"><svg viewBox="0 0 100 96" aria-hidden="true"><path d="M50 2l12 35h37L69 59l11 35-30-21-30 21 11-35L1 37h37z" fill="#fff"/><path d="M50 2v49L38 37zM99 37L50 51l19 8zM80 94L50 51v22zM20 94l30-43-19 8zM1 37l49 14-12-14z" fill="#c9d3e8"/></svg></div>
+  <div class="face"><div class="lcd">
+   <p id="date">&nbsp;</p>
+   <div class="row"><div id="now" role="img"></div><div class="side"><span id="ap"></span><span id="sec"></span></div></div>
+   <p id="zone">&nbsp;</p>
+   <div class="two">
+    <div><p>Time left</p><div id="left" role="img"></div></div>
+    <div><p id="nl">Next alarm, Central</p><div class="row"><div id="next" role="img"></div><div class="side" id="nap"></div></div></div>
+   </div>
+  </div></div>
+ </main>
+ <div class="feet"><i></i><i></i></div>
+</div>
+<div class="top"></div>
+</header>
+
+<style>
+.table{background:repeating-linear-gradient(#0000 0 58px,#2a1310 58px 61px),var(--wood);padding:26px 0 56px}
+.trail{position:relative;height:74px;border-bottom:4px dotted #c98a5c;margin-bottom:8px}
+.trail svg{position:absolute;bottom:-3px;width:92px;left:calc(var(--p,0)*(100% - 92px))}
+.ends{display:flex;justify-content:space-between;gap:12px;margin:0;font-weight:600}
+.keys{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 10px}
+.hint{margin:0 0 38px;max-width:66ch;color:#efd3b4}
+h2{font-size:clamp(25px,4vw,34px)}
+.list{list-style:none;margin:16px 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.list li{background:var(--wood2);border-radius:10px;padding:14px 16px;display:grid}
+.list b{font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+.list li:first-child{background:var(--red);color:#fff}
+.list span{font-size:15px}
+.list li{grid-template-rows:auto auto 1fr auto}
+.list a{display:flex;align-items:center;min-height:44px;margin-top:6px;color:inherit;font-weight:600;font-size:16px;text-underline-offset:3px}
+.list a:hover{text-decoration-thickness:2px}
+.list a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+<section class="table"><div class="in">
+ <div class="trail" id="trail"><svg viewBox="0 0 120 70" aria-hidden="true">
+  <path d="M22 48Q4 50 1 64q14-8 28-6z" fill="#b98d74"/>
+  <path d="M32 54l-3 14h11l3-12zM70 54l2 14h11l-1-16z" fill="#8d6350"/>
+  <path d="M18 56Q20 14 56 14t38 42z" fill="#d6ab8d"/><path d="M18 56q38-9 76 0l-1-9Q55 38 19 47z" fill="#a97a62"/>
+  <path d="M42 17q-9 18-8 34M52 14q-6 18-5 36M62 14q3 18 0 36M72 18q6 16 4 33" stroke="#8d6350" stroke-width="3" fill="none"/>
+  <path d="M88 32l2-14 9 13zM86 34q18-6 32 20-12 6-26 3-10-6-6-23z" fill="#d6ab8d"/><circle cx="101" cy="42" r="2.500" fill="#2a1310"/>
+ </svg></div>
+ <p class="ends"><span id="from"></span></p>
+ <div class="keys">
+  <button id="snd" type="button" aria-pressed="false">Turn buzzer on</button>
+  <button id="test" type="button">Test the alarm</button>
+  <button id="fmt" type="button" aria-pressed="false">24-hour time</button>
+ </div>
+ <p class="hint">Five minutes before each alarm the screen flashes, and the buzzer sounds if it is on. Browsers keep sound off until you click, so turn the buzzer on each time you open the page. Keep this tab open and your device awake.</p>
+ <h2>Later Sessions</h2>
+ <ol class="list" id="list"></ol>
+ <button id="more" type="button">Show 8 more</button>
+</div></section>
+
+<style>
+.flash{position:fixed;inset:0;background:var(--red);opacity:0;pointer-events:none;z-index:5}
+.go .flash{opacity:.3;animation:fl 1.2s steps(1) infinite}
+@keyframes fl{0%{opacity:.75}50%{opacity:0}}
+.bar{position:fixed;inset:auto 0 0;z-index:6;background:var(--bone);color:#3b1d18;border-top:8px solid var(--red);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.bar button{background:var(--red);border-color:var(--red);color:#fff}
+</style>
+<div class="flash"></div>
+<div class="bar" id="bar" role="alert" hidden><span id="msg"></span><button id="hush" type="button">Hush now</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// First alarm: 1:40 PM Central on Dec 28, 2026. Every later alarm is exactly 4 h 20 min after the one before.
+const FIRST=Date.UTC(2026,11,28,19,40),STEP=260*60000,WARN=5*60000,CT='America/Chicago';
+const at=n=>FIRST+n*STEP;
+const nextN=t=>Math.max(0,Math.floor((t-FIRST)/STEP)+1);
+const home=Intl.DateTimeFormat().resolvedOptions().timeZone||CT;
+let h24=false,shown=8,ctx=null,sound=false,hushed='',testEnd=0,mode='',since=0,lastBuzz=0,listKey='';
+try{h24=localStorage.getItem('h24')==='1'}catch{}
+
+const parts=(t,z)=>{const o={};for(const p of new Intl.DateTimeFormat('en-US',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(t))o[p.type]=p.value;
+ const h=+o.hour;return{h:h24?o.hour:String(h%12||12).padStart(2,' '),m:o.minute,s:o.second,ap:h24?'':h<12?'AM':'PM'}};
+const clock=(t,z)=>{const p=parts(t,z);return p.h.trim()+':'+p.m+(p.ap&&' '+p.ap)};
+const day=(t,z,w='long',m='long')=>new Intl.DateTimeFormat('en-US',{timeZone:z,weekday:w,month:m,day:'numeric'}).format(t);
+const zname=(t,s)=>new Intl.DateTimeFormat('en-US',{timeZone:home,timeZoneName:s}).formatToParts(t).find(p=>p.type==='timeZoneName').value;
+
+const L=[[16,8,44,8],[50,15,50,43],[50,57,50,85],[16,92,44,92],[10,57,10,85],[10,15,10,43],[16,50,44,50]];
+const ON={0:'012345',1:'12',2:'01346',3:'01236',4:'1256',5:'02356',6:'023456',7:'012',8:'0123456',9:'012356',' ':''};
+const led=(el,str,label)=>{if(el.dataset.v===str)return;el.dataset.v=str;el.setAttribute('aria-label',label);let x=8,g='';
+ for(const c of str){if(c===':'){g+=`<circle cx="${x+11}" cy="32" r="6"/><circle cx="${x+11}" cy="68" r="6"/>`;x+=24}
+  else{g+=`<g transform="translate(${x})">${L.map((l,i)=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}"${ON[c].includes(i)?' class="on"':''}/>`).join('')}</g>`;x+=66}}
+ el.innerHTML=`<svg class="led" viewBox="0 0 ${x} 100" aria-hidden="true"><g transform="translate(6) skewX(-4)">${g}</g></svg>`};
+
+const beep=(f,d,len)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+d;o.type='square';o.frequency.value=f;
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.14,t+.01);g.gain.setValueAtTime(.14,t+len-.02);g.gain.linearRampToValueAtTime(.0001,t+len);
+ o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+len)};
+const buzz=()=>{if(ctx)for(const d of[0,.17,.34])beep(mode==='ring'?988:740,d,.12)};
+
+// Opens Google Calendar with the event filled in; the person presses Save there.
+const utc=t=>new Date(t).toISOString().replace(/[-:]|\.\d+/g,'');
+const gcal=a=>'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:`Tejas Scrap Alarm, ${clock(a,CT)} Central`,dates:utc(a)+'/'+utc(a+10*60000),details:'One of the alarms that repeat every 4 hours 20 minutes.'}).toString().replace(/&/g,'&amp;');
+
+const drawList=(t,n)=>{const k=[n,shown,h24].join();if(k===listKey)return;listKey=k;
+ $('list').innerHTML=Array.from({length:shown},(_,i)=>{const a=at(n+i),same=clock(a,home)===clock(a,CT)&&day(a,home)===day(a,CT);
+  return `<li><span>${day(a,CT,'short','short')}</span><b>${clock(a,CT)}</b><span>Central${same?'':`, ${day(a,home,'short','short')} ${clock(a,home)} your time`}</span><a href="${gcal(a)}" target="_blank" rel="noopener" aria-label="Add the ${day(a,CT)} ${clock(a,CT)} alarm to Google Calendar">Add to Google Calendar</a></li>`}).join('')};
+
+const tick=()=>{
+ const t=Date.now(),n=nextN(t),a=at(n),left=Math.max(0,a-t),p=parts(t,home);
+ led($('now'),p.h+':'+p.m,'Current time '+clock(t,home));
+ $('ap').textContent=p.ap;$('sec').textContent=p.s;
+ $('date').textContent=day(t,home);
+ $('zone').textContent=home.split('/').pop().replace(/_/g,' ')+', '+zname(t,'long');
+ const s=Math.ceil(left/1000),pad=v=>String(v).padStart(2,'0'),hh=Math.floor(s/3600),mm=Math.floor(s/60)%60;
+ led($('left'),[hh,mm,s%60].map(pad).join(':'),`${hh} hours ${mm} minutes left`);
+ const q=parts(a,CT);led($('next'),q.h+':'+q.m,'Next alarm '+clock(a,CT)+' Central');$('nap').textContent=q.ap;
+ $('trail').style.setProperty('--p',Math.min(1,Math.max(0,1-left/STEP)).toFixed(4));
+ $('from').textContent=n?'Last alarm '+clock(at(n-1),CT):'Prepare to munch';
+ drawList(t,n);
+
+ let m='',key='';
+ if(t<testEnd)m=key='test';
+ else if(n&&t-at(n-1)<60000&&hushed!=='r'+(n-1)){m='ring';key='r'+(n-1)}
+ else if(left<=WARN&&hushed!=='w'+n){m='warn';key='w'+n}
+ if(m!==mode){mode=m;since=t;document.body.classList.toggle('go',!!m);$('bar').hidden=!m;$('bar').dataset.k=key;
+  $('msg').textContent=m==='ring'?`Yeehaw! It's ${clock(at(n-1),CT)} Central`:m==='warn'?`Fixin' to ring: the ${clock(a,CT)} alarm is under 5 minutes out`:m?'Just a test, partner':''}
+ if(mode&&sound&&t-since<30000&&t-lastBuzz>950){lastBuzz=t;buzz()}
+ document.title=mode==='warn'||mode==='ring'?(Math.floor(t/1000)%2?'** ALARM **':'Tejas Scrap Alarm'):`${hh}:${pad(mm)} left | Tejas Scrap Alarm`;
+};
+
+const setSound=on=>{sound=on;$('snd').textContent=on?'Buzzer is on':'Turn buzzer on';$('snd').setAttribute('aria-pressed',on)};
+const wake=()=>{try{ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume().catch(()=>{});return true}catch{return false}};
+$('snd').onclick=()=>{if(sound)return setSound(false);if(wake()){setSound(true);buzz()}};
+$('test').onclick=()=>{if(!sound&&wake())setSound(true);testEnd=Date.now()+8000;tick()};
+$('hush').onclick=()=>{if(mode==='test')testEnd=0;else hushed=$('bar').dataset.k;tick()};
+$('more').onclick=()=>{shown+=8;tick()};
+const showFmt=()=>$('fmt').setAttribute('aria-pressed',h24);
+$('fmt').onclick=()=>{h24=!h24;try{localStorage.setItem('h24',h24?'1':'0')}catch{}showFmt();tick()};
+// Two plumes of smoke from behind the clock; the negative delays start them mid-rise.
+$('smoke').innerHTML=Array.from({length:16},(_,i)=>`<i style="--l:${i%2?73:27}%;--x:${[-34,22,12,-26,-14,38,30,-8][i%8]}px;--y:${-i*9}px;--d:${-i*7/16}s"></i>`).join('');
+showFmt();tick();setInterval(tick,250);
+// A worker timer keeps ticking on time when the tab is in the background.
+try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1000)'])));w.onmessage=tick}catch{}
+document.addEventListener('visibilitychange',tick);
+}
+</script>
+</body>
+</html>
